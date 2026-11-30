@@ -55,6 +55,14 @@ const CONFIG = {
              "linha: true" mostra os itens em uma linha só, separados por " · " (bom para marcas/lojas).
      Também dá para usar o link de uma lista online (linkUrl) ou uma lista simples (itens). */
   presentes: {
+    /* Pix (opcional): "codigo" é o Pix copia e cola completo; o QR code é assets/img/pix-qr.svg.
+       Para tirar o bloco do convite, apague este objeto "pix". */
+    pix: {
+      titulo: "Prefere presentear com um Pix?",
+      texto: "Se preferir, pode fazer um Pix de presente. É só copiar o código ou ler o QR code.",
+      botao: "Copiar código Pix",
+      codigo: "00020126580014BR.GOV.BCB.PIX013660bbaa15-b20f-4890-b0fe-0433930556c05204000053039865802BR5925Maria Fernanda Balbi Noro6009SAO PAULO62140510WZVjxThWkV6304360E",
+    },
     aviso: "Lembrando que são apenas sugestões, e sua presença é o maior presente",
     grupos: [
       { titulo: "Roupas", itens: ["Blusa tamanho P", "Body tamanho M", "Short saia tamanho M/38", "Roupa de academia"] },
@@ -184,7 +192,9 @@ const CONFIG = {
       abrindoWhats: "Abrindo o WhatsApp…",
       agendaBaixada: "Arquivo de agenda gerado.",
       enderecoCopiado: "Endereço copiado.",
+      pixCopiado: "Código Pix copiado.",
       copiarFalhou: "Não consegui copiar. Segure o endereço para copiar.",
+      pixFalhou: "Não consegui copiar. Segure o código para copiar.",
     },
     musicaSilenciar: "Silenciar música",
     musicaLigar: "Ativar música",
@@ -386,6 +396,28 @@ const CONFIG = {
     });
   }
 
+  /** Bloco do Pix: título, QR code (em fundo branco, para a câmera ler bem) e botão "Copiar código". */
+  function blocoPix(px) {
+    const sec = document.createElement('section');
+    sec.className = 'pix';
+    const h = document.createElement('h3'); h.textContent = px.titulo;
+    const t = document.createElement('p'); t.className = 'pix__texto'; t.textContent = px.texto;
+    const img = document.createElement('img');
+    img.className = 'pix__qr'; img.src = 'assets/img/pix-qr.svg'; img.width = 200; img.height = 200;
+    img.alt = 'QR code do Pix'; img.decoding = 'async';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn--primary btn--submit pix__btn';
+    b.textContent = px.botao;
+    b.addEventListener('click', () => {
+      copiarTexto(px.codigo).then(
+        () => toast(CONFIG.textos.avisos.pixCopiado),
+        () => toast(CONFIG.textos.avisos.pixFalhou)
+      );
+    });
+    sec.append(h, t, img, b);
+    return sec;
+  }
+
   function renderPresentes() {
     const box = $('#presentes-corpo');
     const P = CONFIG.presentes;
@@ -427,7 +459,8 @@ const CONFIG = {
       a.textContent = P.linkTexto || 'Abrir';
       box.appendChild(a);
     }
-    if (!grupos.length && !temItens && !P.linkUrl) {
+    if (P.pix && P.pix.codigo) box.appendChild(blocoPix(P.pix));
+    if (!grupos.length && !temItens && !P.linkUrl && !(P.pix && P.pix.codigo)) {
       const d = document.createElement('div');
       d.className = 'placeholder-box'; d.textContent = P.textoVazio;
       box.appendChild(d);

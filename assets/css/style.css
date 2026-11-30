@@ -1025,3 +1025,11 @@ body.has-sheet { overflow: hidden; }
 
 @media (max-height: 520px) { .pf__orn { width: 110px; } }
 @media (prefers-reduced-motion: reduce) { .intro .pf { opacity: 1; } }
+
+
+/* ---------- 16. PIX (dentro de "Sugestão de presentes") ------------------ */
+.pix { margin-top: 28px; padding: 20px 18px 22px; text-align: center; border: 1px solid var(--line-soft); border-radius: 18px; background: rgba(4, 10, 28, .45); }
+.pix h3 { margin: 0 0 6px; font-family: var(--sans); font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--silver-100); }
+.pix__texto { margin: 0 auto 16px; max-width: 30ch; font-size: 1.05rem; font-style: italic; line-height: 1.35; color: var(--silver-300); text-wrap: balance; }
+.pix__qr { display: block; width: 200px; height: 200px; margin: 0 auto 16px; border-radius: 12px; background: #fff; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .8); }
+.pix__btn { margin-top: 0; }
